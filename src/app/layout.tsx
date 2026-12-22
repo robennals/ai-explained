@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SITE_URL } from "@/lib/site-url";
 import { GA_ID, isAnalyticsEnabled } from "@/lib/analytics";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -68,6 +69,8 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <Analytics />
+        {/* Cookieless analytics (github.com/robennals/analytics): no cookies, no ids kept across visits. */}
+        <Script src="https://a.ennals.org/a.js" data-site="learnai" strategy="afterInteractive" />
       </body>
       {isAnalyticsEnabled() && (
         <GoogleAnalytics
