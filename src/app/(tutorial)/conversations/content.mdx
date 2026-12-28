@@ -22,7 +22,7 @@ Step through the three replies and watch the prompt grow. Everything the model s
 
 The model is run fresh every time. Its only knowledge of its past self is the messages we tell it it wrote.
 
-It might seem wasteful to make the model re-read the whole conversation before every reply. As <Ch slug="context" /> shows, it can be made efficient by caching the attention vectors for prefixes the model has already seen, so the re-reading is mostly free.
+It might seem wasteful to make the model re-read the whole conversation before every reply. In practice, it can be made efficient by caching the attention vectors for prefixes the model has already seen, so the re-reading is mostly free.
 
 ## The System Prompt
 
